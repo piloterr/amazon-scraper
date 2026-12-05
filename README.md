@@ -200,14 +200,14 @@ Example response from the API reference, abridged — real values depend on the 
 | `url` | string |  |
 | `asin` | string |  |
 | `image` | string |  |
-| `price` | object |  |
+| `price` | null |  |
 | `stock` | string |  |
 | `title` | string |  |
-| `coupon` | object |  |
+| `coupon` | null |  |
 | `images[]` | object[] |  |
 | `images[].url` | string |  |
 | `images[].type` | string |  |
-| `currency` | object |  |
+| `currency` | null |  |
 | `features` | string[] |  |
 | `variants` | any[] |  |
 | `description` | string |  |
