@@ -16,9 +16,9 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Amazon Product API](#amazon-product-api) | `/v2/amazon/product` | 1 | Efficiently extract product details from Amazon for dynamic retail insights, including price, stock, features, and seller data. |
-| [Amazon Product Offer API](#amazon-product-offer-api) | `/v2/amazon/product/offer` | 1 | Efficiently extract details of third-party seller offers for any Amazon product across multiple marketplaces. |
-| [Amazon Search API](#amazon-search-api) | `/v2/amazon/search` | 1 | Efficiently scrape Amazon search results for real-time product data and insights across multiple Amazon marketplaces. |
+| [Amazon Product API](#amazon-product-api) | `/v2/amazon/product` | 100 | Efficiently extract product details from Amazon for dynamic retail insights, including price, stock, features, and seller data. |
+| [Amazon Product Offer API](#amazon-product-offer-api) | `/v2/amazon/product/offer` | 100 | Efficiently extract details of third-party seller offers for any Amazon product across multiple marketplaces. |
+| [Amazon Search API](#amazon-search-api) | `/v2/amazon/search` | 100 | Efficiently scrape Amazon search results for real-time product data and insights across multiple Amazon marketplaces. |
 
 ## Table of contents
 
@@ -52,7 +52,7 @@ pip install requests        # Python
 
 Efficiently extract product details from Amazon for dynamic retail insights, including price, stock, features, and seller data.
 
-`GET | POST https://api.piloterr.com/v2/amazon/product` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/amazon/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -227,7 +227,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Efficiently extract details of third-party seller offers for any Amazon product across multiple marketplaces.
 
-`GET | POST https://api.piloterr.com/v2/amazon/product/offer` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/amazon/product/offer` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -354,7 +354,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Efficiently scrape Amazon search results for real-time product data and insights across multiple Amazon marketplaces.
 
-`GET | POST https://api.piloterr.com/v2/amazon/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/amazon/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -498,7 +498,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/amazon/product` **1**, `/v2/amazon/product/offer` **1**, `/v2/amazon/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/amazon/product` **100**, `/v2/amazon/product/offer` **100**, `/v2/amazon/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Amazon API return?
 
