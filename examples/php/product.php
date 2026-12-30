@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php product.php
 
 $params = http_build_query([
-    'query' => 'B09DFCB66S',
+    'query' => 'B00004OCIP',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/amazon/product?' . $params);

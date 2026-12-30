@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node product_offer.mjs
 
 const params = new URLSearchParams({
-  "query": "B093C9B1HK",
+  "query": "B00004OCIP",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/amazon/product/offer?${params}`, {

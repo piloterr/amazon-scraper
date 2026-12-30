@@ -14,7 +14,7 @@ public class ProductOfferExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("B093C9B1HK");
+        String query = "query=" + enc("B00004OCIP");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/amazon/product/offer?" + query))

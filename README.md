@@ -1,24 +1,24 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Amazon Scraper API by Piloterr – scrape Amazon data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=amazon-scraper"><img src="images/banner.png" alt="Amazon Scraper API by Piloterr – scrape Amazon data as JSON" width="100%"></a>
 </p>
 
 # Amazon Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=amazon-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Amazon Scraper API** lets you extract public data from Amazon as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Amazon Product API** — Efficiently extract product details from Amazon for dynamic retail insights, including price, stock, features, and seller data.
-- **Amazon Product Offer API** — Efficiently extract details of third-party seller offers for any Amazon product across multiple marketplaces.
-- **Amazon Search API** — Efficiently scrape Amazon search results for real-time product data and insights across multiple Amazon marketplaces.
+- **Amazon Product API** — Amazon product API: from an ASIN, get title, price, stock, images, features, variants and seller, to fill a catalog or track a product.
+- **Amazon Product Offer API** — Amazon offers API: from an ASIN, list the sellers of a product with price, seller rating and delivery, to compare offers or watch resellers.
+- **Amazon Search API** — Amazon search API: from a keyword, list the products of a results page with ASIN, price, rating and review count, to track rankings and prices.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Amazon Product API](#amazon-product-api) | `/v2/amazon/product` | 100 | Efficiently extract product details from Amazon for dynamic retail insights, including price, stock, features, and seller data. |
-| [Amazon Product Offer API](#amazon-product-offer-api) | `/v2/amazon/product/offer` | 100 | Efficiently extract details of third-party seller offers for any Amazon product across multiple marketplaces. |
-| [Amazon Search API](#amazon-search-api) | `/v2/amazon/search` | 100 | Efficiently scrape Amazon search results for real-time product data and insights across multiple Amazon marketplaces. |
+| [Amazon Product API](#amazon-product-api) | `/v2/amazon/product` | 100 | Amazon product API |
+| [Amazon Product Offer API](#amazon-product-offer-api) | `/v2/amazon/product/offer` | 100 | Amazon offers API |
+| [Amazon Search API](#amazon-search-api) | `/v2/amazon/search` | 100 | Amazon search API |
 
 ## Table of contents
 
@@ -36,7 +36,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=amazon-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -50,7 +50,7 @@ pip install requests        # Python
 
 ## Amazon Product API
 
-Efficiently extract product details from Amazon for dynamic retail insights, including price, stock, features, and seller data.
+Amazon product API: from an ASIN, get title, price, stock, images, features, variants and seller, to fill a catalog or track a product.
 
 `GET | POST https://api.piloterr.com/v2/amazon/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -72,7 +72,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/amazon/product",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "B09DFCB66S",
+        "query": "B00004OCIP",
     },
     timeout=120,
 )
@@ -89,36 +89,47 @@ type AmazonProduct = {
   url?: string;
   asin?: string;
   image?: string;
-  price?: unknown;
+  price?: number;
   stock?: string;
   title?: string;
   coupon?: unknown;
   images?: {
     url?: string;
     type?: string;
+    width?: number;
+    height?: number;
   }[];
-  currency?: unknown;
-  features?: string[];
-  variants?: unknown[];
-  description?: string;
-  product_information?: {
+  currency?: string;
+  features?: unknown[];
+  variants?: {
     asin?: string;
-    rated?: string;
-    batteries?: string;
+    title?: string;
+  }[];
+  description?: unknown;
+  product_information?: {
+    isbn10?: string;
+    isbn13?: string;
+    edition?: string;
+    language?: string;
+    publisher?: string;
+    dimensions?: string;
     item_weight?: string;
-    manufacturer?: string;
-    release_date?: string;
-    type_of_item?: string;
+    reading_age?: string;
+    print_length?: string;
+    customer_reviews?: {
+      stars?: string;
+      ratings_count?: number;
+    };
+    publication_date?: string;
     best_sellers_rank?: string[];
-    item_model_number?: string;
-    product_dimensions?: string;
-    date_first_available?: string;
   };
-  merchant_information?: unknown;
+  merchant_information?: {
+    seller_name?: string;
+  };
 };
 
 const params = new URLSearchParams({
-  "query": "B09DFCB66S",
+  "query": "B00004OCIP",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/amazon/product?${params}`, {
@@ -139,7 +150,7 @@ POST https://api.piloterr.com/v2/amazon/product
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "B09DFCB66S"}
+{"query": "B00004OCIP"}
 ```
 </details>
 
@@ -149,47 +160,57 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://www.amazon.com/dp/B09DFCB66S",
-  "asin": "B09DFCB66S",
-  "image": "https://m.media-amazon.com/images/I/51051FiD9UL._AC_SL1500_.jpg",
-  "price": null,
-  "stock": "Only 5 left in stock - order soon.",
-  "title": "PlayStation PS5 HW 1115 STANDARD_US - PlayStation 5",
+  "url": "https://www.amazon.com/dp/0143127748",
+  "asin": "0143127748",
+  "image": "https://m.media-amazon.com/images/I/71Ha3OShqSL._AC_SL1500_.jpg",
+  "price": 14.62,
+  "stock": "In Stock",
+  "title": "The Body Keeps the Score: Brain, Mind, and Body in the Healing of Trauma",
   "coupon": null,
   "images": [
     {
-      "url": "https://m.media-amazon.com/images/I/51051FiD9UL._AC_SL1500_.jpg",
-      "type": "main"
-    },
-    {
-      "url": "https://m.media-amazon.com/images/I/61A2b3C4d5L._AC_SL1500_.jpg",
-      "type": "gallery"
+      "url": "https://m.media-amazon.com/images/I/71Ha3OShqSL._AC_SL1500_.jpg",
+      "type": "main",
+      "width": 342,
+      "height": 223
     }
   ],
-  "currency": null,
-  "features": [
-    "Stunning Games - Marvel at incredible graphics and experience new PS5 features.",
-    "Breathtaking Immersion - Discover a deeper gaming experience with support for haptic feedback, adaptive triggers, and 3D Audio technology."
+  "currency": "$",
+  "features": [],
+  "variants": [
+    {
+      "asin": "B00G3L1C2K",
+      "title": "Kindle"
+    },
+    {
+      "asin": "B08TX585RN",
+      "title": "Audiobook"
+    }
   ],
-  "variants": [],
-  "description": "The PS5 console unleashes new gaming possibilities that you never anticipated. Experience lightning fast loading with an ultra-high speed…",
+  "description": null,
   "product_information": {
-    "asin": "B09DFCB66S",
-    "rated": "Rating Pending",
-    "batteries": "1 Lithium Ion batteries required. (included)",
-    "item_weight": "15.17 pounds",
-    "manufacturer": "Sony",
-    "release_date": "October 22, 2021",
-    "type_of_item": "Video Game",
+    "isbn10": "0143127748",
+    "isbn13": "978-0143127741",
+    "edition": "Reprint",
+    "language": "English",
+    "publisher": "Penguin Books",
+    "dimensions": "1.1 x 5.4 x 8.4 inches",
+    "item_weight": "14.4 ounces",
+    "reading_age": "18 years and up",
+    "print_length": "464 pages",
+    "customer_reviews": {
+      "stars": "4.8 out of 5 stars",
+      "ratings_count": 85978
+    },
+    "publication_date": "September 8, 2015",
     "best_sellers_rank": [
-      "#30,675 in Video Games (See Top 100 in Video Games)",
-      "#95 in PlayStation 5 Consoles"
-    ],
-    "item_model_number": "Internacional",
-    "product_dimensions": "18 x 18 x 12 inches; 15.17 Pounds",
-    "date_first_available": "June 21, 2021"
+      "#175 in Books",
+      "#100 in Books)#1 inPost-Traumatic Stress#1 inAnxiety#1 inPopular Psychology Pathologies"
+    ]
   },
-  "merchant_information": null
+  "merchant_information": {
+    "seller_name": "example"
+  }
 }
 ```
 
@@ -197,35 +218,35 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `asin` | string |  |
-| `image` | string |  |
-| `price` | null |  |
-| `stock` | string |  |
-| `title` | string |  |
-| `coupon` | null |  |
-| `images[]` | object[] |  |
+| `url` | string | Product page on the chosen marketplace. |
+| `asin` | string | Amazon product code that was requested. |
+| `image` | string | Main image URL. |
+| `price` | number | Buy box price, or null when the page shows none. |
+| `stock` | string | Availability message, in the language of the marketplace. |
+| `title` | string | Product title. |
+| `coupon` | null | Coupon percentage when one is shown, or null. |
+| `images[]` | object[] | Gallery: url, type (main or gallery), width and height. |
 | `images[].url` | string |  |
 | `images[].type` | string |  |
-| `currency` | null |  |
-| `features` | string[] |  |
-| `variants` | any[] |  |
-| `description` | string |  |
-| `product_information` | object |  |
-| `product_information.asin` | string |  |
-| `product_information.rated` | string |  |
-| `product_information.batteries` | string |  |
-| `product_information.item_weight` | string |  |
-| `product_information.manufacturer` | string |  |
-| `product_information.release_date` | string |  |
-| `product_information.type_of_item` | string |  |
-| `product_information.best_sellers_rank` | string[] |  |
-| `product_information.item_model_number` | string |  |
-| `product_information.product_dimensions` | string |  |
+| `images[].width` | integer |  |
+| `images[].height` | integer |  |
+| `currency` | string | Currency symbol or code of the price, or null. |
+| `features` | any[] | Bullet points of the listing. |
+| `variants[]` | object[] | Other versions of the product: asin and title. |
+| `variants[].asin` | string |  |
+| `variants[].title` | string |  |
+| `description` | null | Product description text, or null. |
+| `product_information` | object | Detail table of the page. Keys depend on the category and the marketplace language. |
+| `product_information.isbn10` | string |  |
+| `product_information.isbn13` | string |  |
+| `product_information.edition` | string |  |
+| `product_information.language` | string |  |
+| `product_information.publisher` | string |  |
+| `product_information.dimensions` | string |  |
 
 ## Amazon Product Offer API
 
-Efficiently extract details of third-party seller offers for any Amazon product across multiple marketplaces.
+Amazon offers API: from an ASIN, list the sellers of a product with price, seller rating and delivery, to compare offers or watch resellers.
 
 `GET | POST https://api.piloterr.com/v2/amazon/product/offer` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -233,9 +254,9 @@ Efficiently extract details of third-party seller offers for any Amazon product 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Amazon product ASIN (Amazon Standard Identification Number) to retrieve third-party seller offers for. |
+| `query` | string | ✅ | Amazon product ASIN (Amazon Standard Identification Number) to retrieve seller offers for. |
 | `domain` | string | — | Amazon domain extension to query. Controls which Amazon marketplace is targeted. |
-| `page` | number | — | Page number for paginated offer results. |
+| `page` | number | — | Page number of the offer list, for products with many sellers. |
 
 ### Python example
 
@@ -248,7 +269,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/amazon/product/offer",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "B093C9B1HK",
+        "query": "B00004OCIP",
     },
     timeout=120,
 )
@@ -265,19 +286,22 @@ type AmazonProductOffer = {
   results?: {
     asin?: string;
     price?: number;
+    currency?: string;
     seller_url?: string;
     seller_name?: string;
     delivery_info?: {
       time?: string;
       type?: string;
       price?: string;
+      benefit_program_id?: string;
     };
+    seller_rating?: string;
     discount_percentage?: number;
   }[];
 };
 
 const params = new URLSearchParams({
-  "query": "B093C9B1HK",
+  "query": "B00004OCIP",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/amazon/product/offer?${params}`, {
@@ -298,7 +322,7 @@ POST https://api.piloterr.com/v2/amazon/product/offer
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "B093C9B1HK"}
+{"query": "B00004OCIP"}
 ```
 </details>
 
@@ -310,29 +334,34 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "asin": "B093C9B1HK",
-      "price": 16.21,
-      "seller_url": "https://www.amazon.fr/Amazon-Offres-Reconditionnees/b?ie=UTF8&node=3581943031",
+      "asin": "B00004OCIP",
+      "price": 11.61,
+      "currency": "$",
+      "seller_url": "https://www.amazon.com/gp/aag/main?ie=UTF8&seller=AN4I2SRHUJFLY&isAmazonFulfilled=1&asin=B00004OCIP&ref_=olp_merch_name_0",
       "seller_name": "example",
       "delivery_info": {
-        "time": "vendredi 23 mai",
-        "type": "Livraison",
-        "price": "GRATUITE"
+        "time": "Friday, January 8",
+        "type": "Delivery",
+        "price": "$9.71",
+        "benefit_program_id": "PAID_SHIPPING_TLC_SHIPCOST"
       },
+      "seller_rating": "5.0 out of 5 stars (768 ratings) 96% positive over last 12 months",
       "discount_percentage": 0
     },
     {
-      "asin": "B093C9B1HK",
-      "price": 19.99,
-      "seller_url": "https://www.amazon.fr/gp/aag/main?ie=UTF8&seller=A1C2OJL0SJT92U&isAmazonFulfilled=1&asin=B093C9B1HK",
+      "asin": "B00004OCIP",
+      "price": 11.69,
+      "currency": "$",
+      "seller_url": "https://www.amazon.com/gp/aag/main?ie=UTF8&seller=A2LYX7FKX6AP16&isAmazonFulfilled=1&asin=B00004OCIP&ref_=olp_merch_name_1",
       "seller_name": "example",
       "delivery_info": {
-        "time": "vendredi 23 mai",
-        "type": "Livraison",
-        "price": "GRATUITE"
+        "time": "Tuesday, January 12",
+        "type": "Delivery",
+        "price": "$9.71",
+        "benefit_program_id": "PAID_SHIPPING_TLC_SHIPCOST"
       },
-      "seller_rating": "Nouveau vendeur",
-      "discount_percentage": 13
+      "seller_rating": "5.0 out of 5 stars (202310 ratings) 99% positive over last 12 months",
+      "discount_percentage": 0
     }
   ]
 }
@@ -342,17 +371,19 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Offers: asin, price, currency, seller_name, seller_url, seller_rating when shown, delivery_info and discount_percentage. |
 | `results[].asin` | string |  |
 | `results[].price` | number |  |
+| `results[].currency` | string |  |
 | `results[].seller_url` | string |  |
 | `results[].seller_name` | string |  |
 | `results[].delivery_info` | object |  |
+| `results[].seller_rating` | string |  |
 | `results[].discount_percentage` | integer |  |
 
 ## Amazon Search API
 
-Efficiently scrape Amazon search results for real-time product data and insights across multiple Amazon marketplaces.
+Amazon search API: from a keyword, list the products of a results page with ASIN, price, rating and review count, to track rankings and prices.
 
 `GET | POST https://api.piloterr.com/v2/amazon/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -362,7 +393,7 @@ Efficiently scrape Amazon search results for real-time product data and insights
 |---|---|---|---|
 | `query` | string | ✅ | Keyword or phrase to search for products on Amazon. |
 | `domain` | string | — | Amazon domain extension to query. Controls which Amazon marketplace is searched. |
-| `page` | number | — | Page number for paginated search results. Each page returns up to 60 results. |
+| `page` | number | — | Page number of the search results. The number of results per page varies. |
 
 ### Python example
 
@@ -375,7 +406,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/amazon/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "playstation 5",
+        "query": "mechanical keyboard",
     },
     timeout=120,
 )
@@ -391,7 +422,8 @@ print(json.dumps(data, indent=2, ensure_ascii=False)[:2000])
 type AmazonSearch = {
   url?: string;
   asin?: string;
-  price?: unknown;
+  image?: string;
+  price?: number;
   title?: string;
   rating?: number;
   real_price?: number;
@@ -399,7 +431,7 @@ type AmazonSearch = {
 }[];
 
 const params = new URLSearchParams({
-  "query": "playstation 5",
+  "query": "mechanical keyboard",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/amazon/search?${params}`, {
@@ -420,7 +452,7 @@ POST https://api.piloterr.com/v2/amazon/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "playstation 5"}
+{"query": "mechanical keyboard"}
 ```
 </details>
 
@@ -431,22 +463,24 @@ Example response from the API reference, abridged — real values depend on the 
 ```json
 [
   {
-    "url": "https://www.amazon.com/PlayStation%C2%AE5-Digital-825GB-PlayStation-5/dp/B0FRGMYJMG/ref=sr_1_1",
-    "asin": "B0FRGMYJMG",
-    "price": null,
-    "title": "PlayStation®5 Digital Edition – 825GB",
-    "rating": 4.8,
-    "real_price": 344.5,
-    "reviews_count": 196
+    "url": "https://www.amazon.com/Brooks-Adrenaline-Supportive-Running-Walking/dp/B0DM37H7G6/ref=sr_1_1",
+    "asin": "B0DM37H7G6",
+    "image": "https://m.media-amazon.com/images/I/81TMcoN7-PL._AC_UL320_.jpg",
+    "price": 109.95,
+    "title": "Brooks Men's Adrenaline GTS 25 Running Shoe",
+    "rating": 4.6,
+    "real_price": null,
+    "reviews_count": 3736
   },
   {
-    "url": "https://www.amazon.com/PS5-Playstation-Digital-Wireless-Controller/dp/B0966NLTZS/ref=sr_1_2",
-    "asin": "B0966NLTZS",
-    "price": 414.42,
-    "title": "PS5 - Sony PlayStation 5 Digital Edition Gaming Console + Wireless Controller",
-    "rating": 4.4,
-    "real_price": 362.62,
-    "reviews_count": 248
+    "url": "https://www.amazon.com/Brooks-Womens-Neutral-Running-Walking/dp/B0FP79KY1S/ref=sr_1_2",
+    "asin": "B0FP79KY1S",
+    "image": "https://m.media-amazon.com/images/I/71a-3P-qHlL._AC_UL320_.jpg",
+    "price": 149.95,
+    "title": "Brooks Women’s Ghost 18 Running Shoe",
+    "rating": 4.5,
+    "real_price": null,
+    "reviews_count": 1526
   }
 ]
 ```
@@ -483,7 +517,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Amazon plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Amazon plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=amazon-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -499,11 +533,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/amazon/product` **100**, `/v2/amazon/product/offer` **100**, `/v2/amazon/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/amazon/product` **100**, `/v2/amazon/product/offer` **100**, `/v2/amazon/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=amazon-scraper) for plans.
 
 ### What data does the Amazon API return?
 
-Each endpoint returns structured JSON: **Amazon Product** — `url`, `asin`, `image`, `price`, `stock`, `title`; **Amazon Product Offer** — `results[]`, `results[].asin`, `results[].price`, `results[].seller_url`, `results[].seller_name`, `results[].delivery_info`; **Amazon Search** — see the reference.
+Each endpoint returns structured JSON: **Amazon Product** — `url`, `asin`, `image`, `price`, `stock`, `title`; **Amazon Product Offer** — `results[]`, `results[].asin`, `results[].price`, `results[].currency`, `results[].seller_url`, `results[].seller_name`; **Amazon Search** — see the reference.
 
 ### How do I paginate Amazon results?
 
@@ -546,20 +580,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=amazon-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=amazon-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=amazon-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=amazon-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Amazon is a trademark of its respective owner. This repository is not affiliated with or endorsed by Amazon. Examples are released under the MIT license.</sub>
